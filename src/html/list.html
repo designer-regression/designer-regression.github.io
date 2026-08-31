@@ -752,11 +752,17 @@
   // Row Checkbox Selection
   $(document).ready(function () {
     $("input[type='checkbox']").change(function (e) {
-      if ($(this).is(":checked")) {
+      var isChecked = $(this).is(":checked");
+      if (isChecked) {
         $(this).closest('.list-group-item').addClass("active");
       } else {
         $(this).closest('.list-group-item').removeClass("active");
       }
+      // Track list item selection
+      pendo.track("List Item Selected", {
+        action: isChecked ? "selected" : "deselected",
+        item_name: $(this).closest('.list-group-item').find('.list-group-item-heading').text().trim()
+      });
     });
 
     // Row navigation to contents/details page
@@ -764,16 +770,17 @@
       var target = e.target;
       //check if clicked element is a div, and not <a>, button or input
       if($(target).is('div')) {
+        // Track list item navigation
+        pendo.track("List Item Navigated", {
+          destination: $(this).data("link"),
+          item_name: $(this).find('.list-group-item-heading').text().trim()
+        });
         window.location = $(this).data("link");
       }
     });
 
 
   });
-
-
-
-
 </script>
 
 

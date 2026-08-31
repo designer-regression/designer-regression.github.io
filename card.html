@@ -678,10 +678,16 @@
     $(document).ready(function() {
       // Card Multi Select
       $('input[type=checkbox]').click(function() {
-        if ($(this).parent().parent().hasClass('active'))
+        var wasActive = $(this).parent().parent().hasClass('active');
+        if (wasActive)
         { $(this).parent().parent().removeClass('active'); }
         else
         { $(this).parent().parent().addClass('active'); }
+        // Track card selection
+        pendo.track("Card Selected", {
+          action: wasActive ? "deselected" : "selected",
+          card_name: $(this).closest('.card-pf').find('.card-pf-title').text().trim()
+        });
       });
 
       // Card navigation to contents/details page
@@ -689,6 +695,11 @@
         var target = e.target;
         //check if clicked element is a div, and not <a>, button or input
         if($(target).is('div')) {
+          // Track card navigation
+          pendo.track("Card Navigated", {
+            destination: $(this).data("link"),
+            card_name: $(this).find('.card-pf-title').text().trim()
+          });
           window.location = $(this).data("link");
         }
       });

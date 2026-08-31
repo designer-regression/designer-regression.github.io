@@ -176,6 +176,24 @@
   </div>
 </div><!-- container -->
 
+<script>
+  $(document).ready(function() {
+    // Track empty state main action click
+    $(".blank-slate-pf-main-action .btn").click(function() {
+      pendo.track("Empty State Action Clicked", {
+        action_type: "main",
+        button_text: $(this).text().trim()
+      });
+    });
+    // Track empty state secondary action click
+    $(".blank-slate-pf-secondary-action .btn").click(function() {
+      pendo.track("Empty State Action Clicked", {
+        action_type: "secondary",
+        button_text: $(this).text().trim()
+      });
+    });
+  });
+</script>
 
   </body>
 </html>

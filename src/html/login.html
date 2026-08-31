@@ -104,5 +104,15 @@
         </div><!--/.col-*-->
       </div><!--/.row-->
     </div><!--/.container-->
+    <script>
+      document.querySelector("form").addEventListener("submit", function() {
+        var username = document.getElementById("inputUsername").value;
+        var rememberMe = document.querySelector("input[type='checkbox']").checked;
+        pendo.track("Login Form Submitted", {
+          has_username: username ? "true" : "false",
+          remember_me: rememberMe ? "true" : "false"
+        });
+      });
+    </script>
   </body>
 </html>
